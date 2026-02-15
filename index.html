@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的網站 BGM 範例</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f0f0f0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: none;
+      background-color: #4caf50;
+      color: white;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>歡迎來到我的網站</h1>
+  <button id="toggleBGM">播放 / 暫停音樂</button>
+
+  <!-- BGM -->
+  <audio id="bgm" src="assets/audio/bgm.mp3" loop></audio>
+
+  <script>
+    const bgm = document.getElementById('bgm');
+    const btn = document.getElementById('toggleBGM');
+
+    // 按鈕控制播放 / 暫停
+    btn.addEventListener('click', () => {
+      if(bgm.paused){
+        bgm.play();
+        btn.textContent = "暫停音樂";
+      } else {
+        bgm.pause();
+        btn.textContent = "播放音樂";
+      }
+    });
+
+    // 嘗試自動播放（手機可能需要點擊才會播放）
+    window.addEventListener('load', () => {
+      bgm.play().catch(() => {
+        console.log("自動播放被阻擋，請點擊按鈕播放音樂");
+      });
+    });
+  </script>
+<a href="../index.html">
+  <button style="position:fixed; top:10px; left:10px; padding:10px 20px; font-size:16px; border-radius:8px; background:#ff6a00; color:white; border:none; cursor:pointer;">
+    🏠 返回首頁
+  </button>
+</a>
+</body>
+</html>
